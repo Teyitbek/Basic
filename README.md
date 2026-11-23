@@ -73,6 +73,18 @@ a fast response otherwise flashes it for a frame and reads as a glitch.
 element, splits each row into label and value, supports Dynamic Type, and
 offers the long-press magnifier via `accessibilityShowsLargeContentViewer`.
 
+## Documentation
+
+| File | What it answers |
+|---|---|
+| [SPEC.md](SPEC.md) | What the app does, as behaviour — screens, rules, states |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the layers fit together and why |
+| [CODE_STYLE.md](CODE_STYLE.md) | Conventions to match when writing code here |
+| [api-contract.md](api-contract.md) | Endpoints, payloads, decoding, errors |
+| [ADDING_A_FEATURE.md](ADDING_A_FEATURE.md) | A worked recipe, start to finish |
+| [TESTING.md](TESTING.md) | Unit testing from scratch, and how this project tests |
+| [gaps.md](gaps.md) | What is knowingly missing or unfinished |
+
 ## Testing
 
 52 tests. [TESTING.md](TESTING.md) is a written-from-scratch guide to them —
