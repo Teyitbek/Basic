@@ -24,6 +24,22 @@ Open `Basic.xcodeproj` and run. `Cmd + U` runs the tests.
 The login screen takes any name, email and password that pass validation, or
 **Skip** to go straight in.
 
+## Environments
+
+Two schemes pick the backend — nothing is toggled in code:
+
+| Scheme | Build configs | Installs as | Environment |
+|---|---|---|---|
+| `Basic` | Debug / Release | Basic | prod |
+| `Basic-Dev` | Debug-Dev / Release-Dev | Basic Dev (own icon + bundle id) | dev |
+
+The `*-Dev` configurations define a `DEV` compiler flag; `AppEnvironment` in
+`Endpoint.swift` reads it and returns the matching base URL. `Basic-Dev`
+carries its own bundle id, display name and `DEV`-badged icon, so it installs
+beside the prod app rather than replacing it. The dev base URL currently
+mirrors prod — point it at a real dev backend in `AppEnvironment` when there is
+one.
+
 ## Architecture
 
 SwiftUI all the way down. There is no coordinator and no `UIViewController`.
