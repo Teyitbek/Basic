@@ -13,6 +13,30 @@ struct LoginView: View {
     }
 
     var body: some View {
+        GeometryReader { geometry in
+            ScrollView {
+                form
+                    // Filling the viewport keeps the form centred, which is
+                    // how this screen has always looked in portrait. When the
+                    // form is taller than the viewport instead — landscape, or
+                    // the keyboard covering half the screen — the minimum does
+                    // nothing and the content scrolls rather than being
+                    // squashed or clipped.
+                    .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                    // Tap anywhere off the fields to dismiss the keyboard.
+                    .contentShape(.rect)
+                    .onTapGesture { focusedField = nil }
+            }
+            // No rubber-banding on a screen that already fits.
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .background(Color(.systemBackground))
+        .navigationTitle("Login")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var form: some View {
         VStack(spacing: 0) {
             signInText
 
@@ -35,17 +59,15 @@ struct LoginView: View {
                 loginButtonText
             }
             .padding(.top, 24)
-            
+
             skipButton
         }
         .padding(.horizontal, 24)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemBackground))
-        // Tap anywhere off the fields to dismiss the keyboard.
-        .contentShape(.rect)
-        .onTapGesture { focusedField = nil }
-        .navigationTitle("Login")
-        .navigationBarTitleDisplayMode(.inline)
+        .padding(.vertical, 24)
+        // A text field stretched across a landscape screen is 900pt of empty
+        // box. The cap is wider than any iPhone in portrait, so it changes
+        // nothing there and only takes effect once the screen is wide.
+        .frame(maxWidth: 420)
     }
 
     /// A text field with its error message underneath. The red border and the

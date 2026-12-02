@@ -33,6 +33,9 @@ is accepted.
 **Entering the app replaces the root; it does not push.** The tab bar must not
 have a back button, and the login screen must not be reachable again.
 
+The form stays vertically centred while it fits, and scrolls once it does not —
+in landscape, or with the keyboard up. It never squashes or clips.
+
 ### Tab bar
 
 Four tabs — Home, Profile, Settings, SMS — plus a round scan button in the
@@ -100,6 +103,11 @@ Placeholders.
 
 **Localization** — English is the source language, Russian is translated. User-
 facing strings go through the string catalog.
+
+**Orientation** — portrait and both landscape sides; upside-down portrait is
+not supported. Rotating to landscape turns the tab bar into its trailing-edge
+rail, by the same width-to-height rule that catches an unfolded iPhone Duo, so
+landscape needed no layout code of its own.
 
 ## Out of scope
 

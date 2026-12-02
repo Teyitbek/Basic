@@ -20,6 +20,7 @@ Open `Basic.xcodeproj` and run. `Cmd + U` runs the tests.
 | Swift | 5 language mode, `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` |
 | Dependency | [RealHTTP](https://github.com/immobiliare/RealHTTP) |
 | Languages | English (source), Russian |
+| Orientation | Portrait and landscape, either side |
 
 The login screen takes any name, email and password that pass validation, or
 **Skip** to go straight in.
